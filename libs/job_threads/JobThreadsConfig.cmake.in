@@ -1,0 +1,13 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(Threads)
+
+if(NOT TARGET Job::Core)
+    find_dependency(JobCore CONFIG)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/JobThreadsTargets.cmake")
+
+check_required_components(JobThreads)

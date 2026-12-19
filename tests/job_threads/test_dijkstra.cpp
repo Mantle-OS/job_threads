@@ -1,6 +1,9 @@
-#include <catch2/benchmark/catch_benchmark.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
+
+#ifdef JOB_TEST_BENCHMARKS
+    #include <catch2/benchmark/catch_benchmark.hpp>
+#endif
 
 #include <vector>
 #include <set>
@@ -469,6 +472,7 @@ TEST_CASE("parallelDijkstra easy API is consistent with explicit delta", "[threa
         REQUIRE(resEasy.distance[i] == Catch::Approx(resExplicit.distance[i]));
 }
 
+#ifdef JOB_TEST_BENCHMARKS
 
 TEST_CASE("parallelDijkstra: performance on random sparse graph",
           "[threading][graph][dijkstra][bench]")
@@ -540,3 +544,4 @@ TEST_CASE("parallelDijkstra: performance on random sparse graph",
     }
 #endif
 }
+#endif

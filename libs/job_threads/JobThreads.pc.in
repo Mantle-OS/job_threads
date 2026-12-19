@@ -1,0 +1,11 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@/job_threads
+
+Name: JobThreads
+Description: Threads library for JOB (Joseph's Odd Builder)
+Version: @PROJECT_VERSION@
+Requires: JobCore
+Libs: -L${libdir} -lJobThreads -latomic -pthread
+Cflags: -I${includedir} -I${includedir}/utils -I${includedir}/queue -I${includedir}/sched -I${includedir}/descr -I${includedir}/io -I${includedir}/ctx -pthread @JOBTHREADS_PC_CFLAGS@
